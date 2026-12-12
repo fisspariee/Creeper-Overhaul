@@ -11,14 +11,14 @@ import java.util.Locale;
 
 public class ReplacedCreeperModel extends GeoModel<ReplacedCreeper> {
 
-    private static final Identifier ANIMATION = Creepers.id("animations/creeper.animation.json");
+    private static final Identifier ANIMATION = Creepers.id("creeper");
 
     @Override
     public Identifier getModelResource(GeoRenderState renderState) {
         if (Creepers.EVENT == Events.NONE) {
-            return Creepers.id("geo/plains.geo.json");
+            return Creepers.id("plains");
         }
-        return Creepers.id("geo/events/" + Creepers.EVENT.name().toLowerCase(Locale.ROOT) + ".geo.json");
+        return Creepers.id("events/" + Creepers.EVENT.name().toLowerCase(Locale.ROOT));
     }
 
     @Override

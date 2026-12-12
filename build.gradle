@@ -61,3 +61,9 @@ jar {
         rename { "${it}_${project.base.archivesName.get()}" }
     }
 }
+
+loom.runs {
+    client {
+        runDir = "run-client"
+    }
+}
