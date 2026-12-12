@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_jungle",
+      "required": false
+    },
+    {
+      "id": "#c:is_jungle_tree",
+      "required": false
+    },
+    {
+      "id": "#c:primary_wood_type/jungle",
+      "required": false
+    }
+  ]
+}

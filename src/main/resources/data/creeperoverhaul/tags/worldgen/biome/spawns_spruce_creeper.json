@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#c:is_taiga",
+      "required": false
+    },
+    {
+      "id": "#c:is_coniferous_tree",
+      "required": false
+    },
+    {
+      "id": "#c:primary_wood_type/spruce",
+      "required": false
+    }
+  ]
+}

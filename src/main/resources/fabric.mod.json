@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "creeperoverhaul",
+  "version": "${version}",
+  "name": "Creeper Overhaul",
+  "description": "Creeper Overhaul replaces the vanilla creeper with a variety of different biome-specific creeper types, some friendlier than others :) (Unofficial Fabric 1.21.11 port.)",
+  "authors": [
+    "Artist/Creator - Joosh",
+    "Dev - ThatGravyBoat"
+  ],
+  "license": "ARR",
+  "icon": "icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "tech.thatgravyboat.creeperoverhaul.fabric.CreepersFabric"
+    ],
+    "client": [
+      "tech.thatgravyboat.creeperoverhaul.fabric.CreepersClientFabric"
+    ]
+  },
+  "mixins": [
+    "creeperoverhaul.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "fabric-api": "*",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "geckolib": ">=5.4",
+    "resourcefulconfig": ">=3.11"
+  },
+  "contact": {
+    "sources": "https://github.com/bonsaistudi0s/Creeper-Overhaul"
+  }
+}
