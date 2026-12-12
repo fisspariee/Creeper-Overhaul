@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.AABB;
 import org.jetbrains.annotations.NotNull;
+import net.minecraft.resources.Identifier;
 import software.bernie.geckolib.animatable.GeoAnimatable;
 import software.bernie.geckolib.animatable.GeoEntity;
 import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
@@ -47,6 +48,8 @@ import software.bernie.geckolib.animatable.manager.AnimatableManager;
 import software.bernie.geckolib.animation.AnimationController;
 import software.bernie.geckolib.animation.object.PlayState;
 import software.bernie.geckolib.animation.state.AnimationTest;
+import software.bernie.geckolib.cache.GeckoLibResources;
+import software.bernie.geckolib.loading.object.BakedAnimations;
 import software.bernie.geckolib.util.GeckoLibUtil;
 import tech.thatgravyboat.creeperoverhaul.api.PluginRegistry;
 import tech.thatgravyboat.creeperoverhaul.common.entity.goals.CreeperAvoidEntitiesGoal;
@@ -389,16 +392,30 @@ public class BaseCreeper extends Creeper implements GeoEntity, Shearable {
 
     //region Animation
     protected PlayState animate(AnimationTest<? extends BaseCreeper> test) {
-        if (isAttacking()) {
+        if (isAttacking() && hasAnimation(AnimationConstants.ATTACK_NAME)) {
             test.setAnimation(AnimationConstants.ATTACK);
         } else if (isPlayingAttack(test)) {
             return PlayState.CONTINUE;
-        } else if (test.isMoving()) {
+        } else if (test.isMoving() && hasAnimation(AnimationConstants.WALK_NAME)) {
             test.setAnimation(AnimationConstants.WALK);
-        } else {
+        } else if (hasAnimation(AnimationConstants.IDLE_NAME)) {
             test.setAnimation(AnimationConstants.IDLE);
+        } else {
+            return PlayState.STOP;
         }
         return PlayState.CONTINUE;
+    }
+
+    /**
+     * GeckoLib 5 crashes the client when asked to play an animation the file does not contain
+     * (GeckoLib 4 only logged it). Some creeper animation files lack e.g. the attack animation,
+     * so check before playing. Only called client-side from the animation controller.
+     */
+    protected boolean hasAnimation(String name) {
+        Identifier file = type.animation().apply(this);
+        if (file == null) return false;
+        BakedAnimations animations = GeckoLibResources.getBakedAnimations().cache().get(file);
+        return animations != null && animations.animations().containsKey(name);
     }
 
     protected static boolean isPlayingAttack(AnimationTest<?> test) {

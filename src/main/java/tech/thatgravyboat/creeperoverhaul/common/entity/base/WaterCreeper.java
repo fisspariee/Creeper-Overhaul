@@ -87,18 +87,18 @@ public class WaterCreeper extends BaseCreeper {
 
     @Override
     protected PlayState animate(AnimationTest<? extends BaseCreeper> test) {
-        if (isAttacking()) {
+        if (isAttacking() && hasAnimation(AnimationConstants.ATTACK_NAME)) {
             test.setAnimation(AnimationConstants.ATTACK);
             return PlayState.CONTINUE;
         } else if (isPlayingAttack(test)) {
             return PlayState.CONTINUE;
-        } else if (!isInWater()) {
+        } else if (!isInWater() && hasAnimation(AnimationConstants.FLOP_NAME)) {
             test.setAnimation(AnimationConstants.FLOP);
             return PlayState.CONTINUE;
-        } else if (test.isMoving()) {
+        } else if (test.isMoving() && hasAnimation(AnimationConstants.SWIM_NAME)) {
             test.setAnimation(AnimationConstants.SWIM);
             return PlayState.CONTINUE;
-        } else {
+        } else if (hasAnimation(AnimationConstants.IDLE_NAME)) {
             test.setAnimation(AnimationConstants.IDLE);
         }
         return PlayState.STOP;
